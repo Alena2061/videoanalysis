@@ -47,11 +47,41 @@ def analysis(res: Result) -> str:
     return "\n\n".join(prosody.describe(u) for u in res.utterances)
 
 
-def document(res: Result, title: str | None = None) -> str:
-    """Готовый документ (Markdown): реплики и разбор под ними."""
+def document(res: Result, title: str | None = None, interpretation: str | None = None) -> str:
+    """Готовый документ (Markdown): реплики и разбор под ними.
+
+    interpretation — текст толкования (interpret.interpret); если дан, идёт первым
+    разделом, а разбор по измерениям — после него, как опора для проверки.
+    """
     title = title or res.video_path.stem
     body = transcript(res).replace("\n", "\n\n")
-    return f"# {title}\n\n{body}\n\n## Анализ\n\n{analysis(res)}\n"
+    doc = f"# {title}\n\n{body}\n\n"
+    if interpretation:
+        doc += f"## Анализ\n\n{interpretation.strip()}\n\n## Измерения по репликам\n\n{analysis(res)}\n"
+    else:
+        doc += f"## Анализ\n\n{analysis(res)}\n"
+    return doc
+
+
+def utterance_card(res: Result, index: int, image: str | None = None) -> str:
+    """Полный разбор одной реплики (Markdown): текст, пиньинь, слоги, график, описание."""
+    seg = res.segments[index]
+    part = res.syllables[res.syllables["segment"] == index]
+    u = next((x for x in res.utterances if x.index == index), None)
+    lines = [f"## Реплика {index + 1} — Speaker {seg.speaker}, {_clock(seg.start)}", "",
+             f"**{seg.text}**", "", " ".join(part["pinyin"]), ""]
+    lines += ["| иероглиф | пиньинь | тон | МФА | длительность, с | высота, Гц |",
+              "|---|---|---|---|---|---|"]
+    for _, r in part.iterrows():
+        tone = str(r["tone"]) if r["tone"] == r["tone_sandhi"] else f"{r['tone']} → {r['tone_sandhi']}"
+        f0 = "—" if r["f0_hz"] != r["f0_hz"] else f"{int(r['f0_hz'])}"
+        lines.append(f"| {r['hanzi']} | {r['pinyin']} | {tone} | {r['ipa']} | {r['duration']:.2f} | {f0} |")
+    lines.append("")
+    if image:
+        lines += [f"![высота тона реплики {index + 1}]({image})", ""]
+    if u is not None:
+        lines += [prosody.describe(u), ""]
+    return "\n".join(lines)
 
 
 # ---------- сводки ----------
@@ -184,21 +214,29 @@ def plot_tone_counts(res: Result, ax=None):
 
 # ---------- сохранение ----------
 
-def save(res: Result, out_dir: str | Path | None = None) -> Path:
+def save(res: Result, out_dir: str | Path | None = None, interpretation: str | None = None) -> Path:
     """Записать разбор, таблицы, сводку и графики в папку."""
     out = Path(out_dir) if out_dir else res.wav_path.parent
     out.mkdir(parents=True, exist_ok=True)
-    (out / "analysis.md").write_text(document(res), encoding="utf-8")
+    (out / "analysis.md").write_text(document(res, interpretation=interpretation), encoding="utf-8")
     (out / "transcript.txt").write_text(transcript(res, pinyin=True) + "\n", encoding="utf-8")
     prosody.to_frame(res.utterances).to_csv(out / "utterances.csv", index=False, encoding="utf-8-sig")
     res.syllables.to_csv(out / "syllables.csv", index=False, encoding="utf-8-sig")
     (out / "summary.json").write_text(
         json.dumps(summary(res), ensure_ascii=False, indent=2), encoding="utf-8")
-    for name, draw in [("overview.png", plot_overview),
-                       ("tone_counts.png", plot_tone_counts),
-                       ("pitch_utterance1.png", plot_pitch)]:
+    for name, draw in [("overview.png", plot_overview), ("tone_counts.png", plot_tone_counts)]:
         ax = draw(res)
         ax.figure.tight_layout()
         ax.figure.savefig(out / name, dpi=130, bbox_inches="tight")
         plt.close(ax.figure)
+    # Каждая реплика отдельно: график высоты тона и карточка с разбором.
+    cards = [f"# {res.video_path.stem}: разбор по репликам", ""]
+    for i in range(len(res.segments)):
+        name = f"pitch_utterance{i + 1}.png"
+        ax = plot_pitch(res, segment=i)
+        ax.figure.tight_layout()
+        ax.figure.savefig(out / name, dpi=110, bbox_inches="tight")
+        plt.close(ax.figure)
+        cards.append(utterance_card(res, i, image=name))
+    (out / "utterances.md").write_text("\n".join(cards), encoding="utf-8")
     return out
