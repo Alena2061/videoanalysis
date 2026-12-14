@@ -5,7 +5,7 @@ soundfile                # чтение WAV
 jieba>=0.42             # деление китайского текста на слова
 pypinyin>=0.53           # пиньинь, тоны, сандхи, инициали и финали
 pinyin-to-ipa>=1.0       # пиньинь -> МФА
-praat-parselmouth>=0.4.5 # Praat: высота тона, форманты
+praat-parselmouth>=0.4.5 # Praat: высота тона, громкость
 numpy
 pandas
 matplotlib

@@ -47,20 +47,11 @@ def analysis(res: Result) -> str:
     return "\n\n".join(prosody.describe(u) for u in res.utterances)
 
 
-def document(res: Result, title: str | None = None, interpretation: str | None = None) -> str:
-    """Готовый документ (Markdown): реплики и разбор под ними.
-
-    interpretation — текст толкования (interpret.interpret); если дан, идёт первым
-    разделом, а разбор по измерениям — после него, как опора для проверки.
-    """
+def document(res: Result, title: str | None = None) -> str:
+    """Готовый документ (Markdown): реплики и разбор под ними."""
     title = title or res.video_path.stem
     body = transcript(res).replace("\n", "\n\n")
-    doc = f"# {title}\n\n{body}\n\n"
-    if interpretation:
-        doc += f"## Анализ\n\n{interpretation.strip()}\n\n## Измерения по репликам\n\n{analysis(res)}\n"
-    else:
-        doc += f"## Анализ\n\n{analysis(res)}\n"
-    return doc
+    return f"# {title}\n\n{body}\n\n## Анализ\n\n{analysis(res)}\n"
 
 
 def utterance_card(res: Result, index: int, image: str | None = None) -> str:
@@ -214,11 +205,11 @@ def plot_tone_counts(res: Result, ax=None):
 
 # ---------- сохранение ----------
 
-def save(res: Result, out_dir: str | Path | None = None, interpretation: str | None = None) -> Path:
+def save(res: Result, out_dir: str | Path | None = None) -> Path:
     """Записать разбор, таблицы, сводку и графики в папку."""
     out = Path(out_dir) if out_dir else res.wav_path.parent
     out.mkdir(parents=True, exist_ok=True)
-    (out / "analysis.md").write_text(document(res, interpretation=interpretation), encoding="utf-8")
+    (out / "analysis.md").write_text(document(res), encoding="utf-8")
     (out / "transcript.txt").write_text(transcript(res, pinyin=True) + "\n", encoding="utf-8")
     prosody.to_frame(res.utterances).to_csv(out / "utterances.csv", index=False, encoding="utf-8-sig")
     res.syllables.to_csv(out / "syllables.csv", index=False, encoding="utf-8-sig")
