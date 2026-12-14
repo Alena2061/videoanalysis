@@ -8,3 +8,4 @@ _dl/
 *.mp4
 *.mkv
 *.webm
+!examples/sample.mp4
