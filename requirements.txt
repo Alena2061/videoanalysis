@@ -1,0 +1,12 @@
+faster-whisper>=1.1      # распознавание речи (Whisper)
+imageio-ffmpeg>=0.5      # ffmpeg внутри пакета: звук из видео
+sherpa-onnx>=1.10        # разделение записи по говорящим
+soundfile                # чтение WAV
+jieba>=0.42             # деление китайского текста на слова
+pypinyin>=0.53           # пиньинь, тоны, сандхи, инициали и финали
+pinyin-to-ipa>=1.0       # пиньинь -> МФА
+praat-parselmouth>=0.4.5 # Praat: высота тона, форманты
+numpy
+pandas
+matplotlib
+notebook                 # Jupyter

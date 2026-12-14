@@ -1,0 +1,19 @@
+﻿speaker,start,end,text,pinyin,syllables,tempo_syl_per_s,loudness_rel_db,pitch_hz,pitch_rel_st,pitch_range_st,final_change_st,final_tone,stress_word,pauses,erhua,particle,question,sandhi
+1,0.85,4.55,江叔叔余夫人不要来打扰你们清静。,jiāng shū shū yú fū rén bú yào lái dǎ rǎo nǐ men qīng jìng,15,4.81,-7.8,159,-0.5,11.8,,4,,叔叔 0.58s,,,False,打扰 3+3 → 2+3
+1,5.57,8.49,这次我带了蓝湛一起来给你们看看。,zhè cì wǒ dài le lán zhàn yī qǐ lái gěi nǐ men kàn kàn,15,5.14,-6.6,159,2.1,13.0,,4,,,,,False,
+2,12.92,20.22,"你确实应该好好跪跪,平白地到他们面前污他们的眼,如我他们的清静。",nǐ què shí yīng gāi hǎo hǎo guì guì píng bái dì dào tā men miàn qián wū tā men de yǎn rú wǒ tā men de qīng jìng,29,4.93,0.5,138,-1.2,14.1,10.2,4,,跪 0.7s; 眼 0.72s,,,False,好好 3+3 → 2+3
+2,21.94,23.82,我只是来看看江叔叔和余夫人。,wǒ zhǐ shì lái kàn kàn jiāng shū shū hé yú fū rén,13,6.91,-2.8,153,2.1,14.5,,2,,,,,False,
+2,24.62,31.44,"上香,这就走。上香,魏无羡,你还真是不把自己当外人。",shàng xiāng zhè jiù zǒu shàng xiāng wèi wú xiàn nǐ hái zhēn shì bù bǎ zì jǐ dāng wài rén,21,3.82,-9.1,173,0.9,24.6,3.6,2,,,,,False,
+2,32.04,34.84,什么乱七八糟的人也带回来给我父母上香。,shén me luàn qī bā zāo de rén yě dài huí lái gěi wǒ fù mǔ shàng xiāng,18,6.43,5.8,154,1.0,22.7,,1,,,,,False,
+2,36.26,37.74,你说谁是乱七八糟的人?,nǐ shuō shuí shì luàn qī bā zāo de rén,10,6.76,2.9,161,3.8,17.6,,2,,,,,True,
+2,38.24,44.42,"你妄想可真大,就是因为你逞英雄,救了你身边这位蓝尔公子。",nǐ wàng xiǎng kě zhēn dà jiù shì yīn wèi nǐ chěng yīng xióng jiù le nǐ shēn biān zhè wèi lán ěr gōng zi,25,5.17,0.6,116,-2.5,9.6,,5,,可真大 0.94s,,,False,
+2,45.24,48.0,整个莲花坞还有我爹娘都给你陪葬了。,zhěng gè lián huā wù hái yǒu wǒ diē niáng dōu gěi nǐ péi zàng le,16,5.8,2.6,201,5.6,24.7,,5,,,,了,False,
+3,50.1,53.88,"你被人陷害,你委屈,我姐姐呢?",nǐ bèi rén xiàn hài nǐ wěi qū wǒ jiě jiě ne,12,3.95,2.8,241,1.0,23.9,6.1,5,,,,呢,True,
+3,54.72,57.6,"你要不修鬼道,不强出头就姓温的。",nǐ yào bù xiū guǐ dào bù qiáng chū tóu jiù xìng wēn de,14,5.15,-0.1,214,-1.8,11.1,5.1,5,,,,,False,
+3,58.22,60.14,我姐姐他们何至于惨死?,wǒ jiě jiě tā men hé zhì yú cǎn sǐ,10,5.21,1.3,288,5.2,19.0,-7.6,3,,,,,True,
+2,60.46,63.1,"江宗主,注意严慈。",jiāng zōng zhǔ zhù yì yán cí,7,4.32,-4.3,120,-0.2,12.4,,2,,宗主 1.02s,,,False,
+2,64.98,68.74,"我看你们才更该注意举止吧,蓝二公子。",wǒ kàn nǐ men cái gèng gāi zhù yì jǔ zhǐ ba lán èr gōng zi,16,5.1,3.2,140,0.6,13.1,,5,,吧 0.62s,,,False,
+2,69.72,74.46,"随意出入别人家的祠堂,这就是姑苏蓝氏的夹锋。",suí yì chū rù bié rén jiā de cí táng zhè jiù shì gū sū lán shì de jiā fēng,20,4.59,5.1,119,-3.4,9.2,6.0,1,随意,,,,False,
+2,75.22,76.82,"你说我是有半点廉耻,",nǐ shuō wǒ shì yǒu bàn diǎn lián chǐ,9,5.63,5.6,195,8.0,20.5,,3,廉耻,,,,False,
+3,77.0,84.46,"够了。江长,你好歹一宗之主,听听你说的都是些什么话。怎么,要打架?",gòu le jiāng zhǎng nǐ hǎo dǎi yī zōng zhī zhǔ tīng tīng nǐ shuō de dōu shì xiē shén me huà zěn me yào dǎ jià,27,5.19,3.8,238,-1.3,23.4,-1.9,4,,江长 0.76s,,,True,好歹 3+3 → 2+3
+3,84.92,87.74,"好啊,怕你们两个吗?好啊!好啊!",hǎo a pà nǐ men liǎng gè ma hǎo a hǎo a,12,5.71,0.5,245,2.2,24.1,,5,,,,啊,True,
